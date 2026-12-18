@@ -1,642 +1,258 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <title>Pritam Jal Portfolio</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    
-    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pritam Jal · AI agents for business</title>
+<meta name="claude:search" content="A personal portfolio site for an AI agent builder with a data science background. Visitors can chat with a scripted agent console, watch a simulated lead get answered and booked, browse agent services with prices, shipped products, skills and work history, and write an enquiry. Bold cobalt and coral design with a terminal-style console, like a futuristic developer portfolio or agency landing page.">
+<meta name="description" content="Pritam Jal builds AI agents that answer leads, book jobs and chase invoices for small businesses, backed by 8+ years in data science and analytics.">
+<meta property="og:title" content="Pritam Jal · AI agents for business">
+<meta property="og:description" content="AI agents that answer leads, book jobs and chase invoices. Built by a data scientist who measures everything.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2338ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-    <link rel="stylesheet" href="css/open-iconic-bootstrap.min.css">
-    <link rel="stylesheet" href="css/animate.css">
-    
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/owl.theme.default.min.css">
-    <link rel="stylesheet" href="css/magnific-popup.css">
+<header class="nav" id="nav">
+  <div class="wrap navin">
+    <a class="logo" href="#top" aria-label="Pritam Jal, home"><span class="dot" aria-hidden="true"></span>Pritam Jal</a>
+    <nav class="dnav" aria-label="Sections">
+      <a href="#agents">How agents work</a>
+      <a href="#demo">Live demo</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+    </nav>
+    <div class="navr">
+      <a class="btn small" href="#contact">Start a project</a>
+      <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Sections" hidden>
+    <a href="#agents">How agents work</a>
+    <a href="#demo">Live demo</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <link rel="stylesheet" href="css/aos.css">
+<main id="main">
 
-    <link rel="stylesheet" href="css/ionicons.min.css">
-    
-    <link rel="stylesheet" href="css/flaticon.css">
-    <link rel="stylesheet" href="css/icomoon.css">
-    <link rel="stylesheet" href="css/style.css">
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="wrap herogrid">
+    <div class="pitch">
+      <p class="pill"><span class="live" aria-hidden="true"></span>Open to agentic AI projects for US businesses</p>
+      <h1>I build AI agents that do the work, not just the talking.</h1>
+      <p class="lede">I'm Pritam, a data scientist with 8+ years of turning messy business data into decisions. Now I design, build and run AI agents that answer your leads, book your jobs and chase your invoices, while you get on with the work only you can do.</p>
+      <div class="ctas">
+        <button class="btn coral" id="askBtn" type="button">Talk to my agent</button>
+        <a class="btn ghost" href="#demo">Watch a lead get booked</a>
+      </div>
+      <ul class="facts">
+        <li><b>8+ yrs</b><span>in data and analytics</span></li>
+        <li><b>1 AI SaaS</b><span>live in production</span></li>
+        <li><b>3 agents</b><span>at fixed prices</span></li>
+      </ul>
+    </div>
 
+    <div class="console" id="console" aria-label="Chat with Pritam's agent">
+      <div class="bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="ttl">pritam.agent</span>
+        <span class="state" id="agentState">idle</span>
+      </div>
+      <div class="log" id="log" role="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="ask" id="askForm" autocomplete="off">
+        <label class="sr" for="q">Ask the agent a question</label>
+        <span class="caret" aria-hidden="true">&gt;</span>
+        <input id="q" name="q" type="text" placeholder="Ask about agents, pricing, skills…" maxlength="160">
+        <button type="submit" aria-label="Send">Run</button>
+      </form>
+      <p class="fine">A scripted agent that runs in your browser. Nothing you type leaves this page.</p>
+    </div>
+  </div>
+</section>
 
+<!-- AGENTS -->
+<section class="band" id="agents">
+  <div class="wrap">
+    <div class="head">
+      <h2>Every agent I ship follows one loop: notice, think, act, check.</h2>
+      <p>Pick a job below and watch the work move through it. The model plans, the tools act, and anything risky waits for a human yes.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Agent examples" id="flowTabs"></div>
+    <ol class="flow" id="flow" aria-live="polite"></ol>
+  </div>
+</section>
 
-<style>
-
-/*======================================
-//--//-->   ABOUT
-======================================*/
-
-.about-mf .box-shadow-full {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
-}
-
-.about-mf .about-img {
-  margin-bottom: 2rem;
-}
-
-.about-mf .about-img img {
-  margin-left: 10px;
-}
-
-
-.skill-mf .progress {
-  /* background-color: #cde1f8; */
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 0;
-  height: .7rem;
-}
-
-.skill-mf .progress .progress-bar {
-  height: .7rem;
-  background-color: #ffbd39;
-}
-
-
-/* Animation styles */
-#typing-animation {
-  position: relative;
-  font-size: 30px;
-  font-weight: bold;
-  color: rgb(255, 255, 255);
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
-}
-
-#typing-animation:before {
-  content: "";
-  /* position: absolute; */
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
-}
-
-@keyframes typing {
-  from {
-    width: 0;
-  }
-  to {
-    width: 100%;
-  }
-}
-
-@keyframes typing-cursor {
-  from {
-    width: 5px;
-  }
-  to {
-    width: 0;
-  }
-}
-
-
-/* project image zoom effect */
-
-.zoom-effect {
-  overflow: hidden;
-  transition: transform 0.3s ease-out;
-}
-
-.zoom-effect:hover {
-  transform: scale(1.1);
-}
-
-
-</style>
-
-
-  </head>
-  <body data-spy="scroll" data-target=".site-navbar-target" data-offset="300">
-	  
-	  
-    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar ftco-navbar-light site-navbar-target" id="ftco-navbar">
-	    <div class="container">
-	      <a class="navbar-brand" href="index.html">Pritam Jal</a>
-	      <button class="navbar-toggler js-fh5co-nav-toggle fh5co-nav-toggle" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
-	        <span class="oi oi-menu"></span> Menu
-	      </button>
-
-	      <div class="collapse navbar-collapse" id="ftco-nav">
-	        <ul class="navbar-nav nav ml-auto">
-	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
-	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
-	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
-	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
-	        </ul>
-	      </div>
-	    </div>
-	  </nav>
-	  <section id="home-section" class="hero">
-		  <div class="home-slider  owl-carousel">
-	       <div class="slider-item ">
-	      	<div class="overlay"></div>
-	         <div class="container">
-	          <div class="row d-md-flex no-gutters slider-text align-items-end justify-content-end" data-scrollax-parent="true">
-	          	<div class="one-third js-fullheight order-md-last img" style="background-image:url(images/bg_1.png);">
-	          	 <div class="overlay"></div>
-	          	</div>
-		          <div class="one-forth d-flex  align-items-center ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
-		          	<div class="text">
-		          		<span class="subheading">Hello!</span>
-			            <h1 class="mb-4 mt-3">I'm <span>Pritam Jal</span></h1>
-
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
-
-						<script>
-
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
-
-						// Create an array of typing text
-						const typingTexts = [
-						'Engineer  ',
-						'Analyst  ',
-						'Mentor   ',
-						];
-
-						// Create a function to display the typing animation for a given text
-						function playTypingAnimation(text) {
-						// Loop through each character and add it to the element
-						for (let i = 0; i < text.length; i++) {
-							setTimeout(() => {
-							typingAnimationElement.textContent += text[i];
-							}, i * 200); // Increase the delay to slow down the typing animation
-						}
-
-						// Once the animation is complete, reset the text and start over
-						setTimeout(() => {
-							typingAnimationElement.textContent = '';
-							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 200);
-						}
-
-						// Start the typing animation loop
-						playTypingAnimation(typingTexts[0]);
-
-						</script>
-
-						<br>
-						<br>
-			            <h2>Know More</h2>
-						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 6 years of experience</h2> -->
-						<!-- <br> -->
-			            <p><a href="https://www.linkedin.com/in/pritam-jal-00a204126/" class="btn btn-primary py-3 px-4">LinkedIn</a> 
-							<a href="https://github.com/prtmjal" class="btn btn-white btn-outline-white py-3 px-4">GitHub</a></p>
-		            </div>
-		          </div>
-	        	</div>
-	        </div>
-	      </div>
-		</div>
-    </section>
-
-
-
-    <section class="ftco-about img ftco-section ftco-no-pb" id="about-section">
-    	<div class="container">
-			<div class="row">
-				<div class="row d-flex align-items-stretch">
-				<!-- <div class="row d-flex"> -->
-					<div class="col-md-6 col-lg-5 d-flex">
-						<div class="img-about img d-flex align-items-stretch">
-							<div class="overlay">
-								<div class="row">
-									<div class="col-sm-6 col-md-5">
-									  <div class="about-img">
-										<img src="images/about-me.png" class="img-fluid rounded b-shadow-a" alt="">
-									  </div>
-									</div>
-									<!-- Details next to profile image -->
-									<div class="col-sm-6 col-md-7">
-									  <div class="about-info">
-										<p><span class="title-s">Name: </span> <span>Pritam Jal</span></p>
-										<p><span class="title-s">Job Role: </span> <span>Data Analyst</span></p>
-										<p><span class="title-s">Experience: </span> <span>6 Years 3 Months</span></p>
-										<p><span class="title-s">Address: </span> <span>Noida, India</span></p>
-									  </div>
-									</div>
-								  </div>
-
-								<div class="skill-mf">
-									<p class="title-s">Skills</p>
-									<span>SQL</span> <span class="pull-right">95%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 95%;" aria-valuenow="95" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Power BI</span> <span class="pull-right">90%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Python</span> <span class="pull-right">85%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Snowflake</span> <span class="pull-right">80%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-									
-									<span>Excel</span> <span class="pull-right">90%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					
-					<div class="col-md-6 col-lg-7 pl-lg-5 pb-5">
-						<div class="row justify-content-start pb-3">
-							<div class="col-md-12 heading-section ftco-animate">
-								
-								<h1 class="big">About</h1>
-								<h2 class="mb-4">About Me</h2>
-								
-							<p>
-									A data-driven professional with over <strong>5 years of experience</strong> in analytics, reporting, and performance optimization across e-commerce and operations. Skilled in transforming raw data into meaningful insights, creating <strong>interactive dashboards</strong>, and identifying patterns that support strategic decision-making.
-								  </p>
-								  <p>
-									Expert in <strong>Power BI</strong>, <strong>Excel</strong>, and data storytelling, with a strong understanding of how to align analytics with business goals. Known for automating manual processes, simplifying complex datasets, and driving improvements in both efficiency and revenue.
-								  </p>
-								  <p>
-									Passionate about using data to fuel growth, improve team decision-making, and uncover opportunities that often go unnoticed. Continuously learning, adapting, and focused on delivering value through every analysis.
-								  </p>
-								<ul class="about-info mt-4 px-md-0 px-2">
-									<li class="d-flex"><span>Profile:</span> <span>Data Analytics & Operations</span></li>
-									<li class="d-flex"><span>Domain:</span> <span>Retail, E-commerce, Digital Marketing</span></li>
-									<li class="d-flex"><span>Education:</span> <span>Bachelor of Technology</span></li>
-									<li class="d-flex"><span>Languages:</span> <span>English, Hindi, Odia</span></li>
-									<li class="d-flex"><span>BI Tools:</span> <span>Microsoft Power BI, Excel</span></li>
-									<li class="d-flex"><span>Other Skills:</span> <span>Python, SQL, Campaign Analysis, Sales Performance Tracking, Reporting Automation, Data Storytelling</span></li>
-									<li class="d-flex"><span>Interests:</span> <span>Traveling, Travel Photography, Teaching</span></li>									
-								</ul>
-							</div>
-						</div>
-
-
-						<div class="counter-wrap ftco-animate d-flex mt-md-3">
-							<div class="text">
-								<p class="mb-4">
-									<span class="number" data-number="15">0</span> <span>+</span>
-									<span>&nbsp; Projects completed</span>
-								</p>
-								<p><a href="https://www.linkedin.com/in/pritam-jal-00a204126" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-    </section>
-
-
-
-	
-    <section class="ftco-section ftco-no-pb" id="resume-section">
-    	<div class="container">
-    		<div class="row justify-content-center pb-5">
-          <div class="col-md-10 heading-section text-center ftco-animate">
-          	<h1 class="big big-2">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>Experienced Data Analyst with 5+ years of expertise in analytics, reporting, and operations across e-commerce and digital domains. Skilled in Power BI, Python, SQL, and Excel to transform complex data into actionable insights. Proven ability to drive performance, automate reporting, and support strategic business decisions through data storytelling and process optimization.</p>
-          </div>
+<!-- DEMO -->
+<section class="band alt" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <h2>A new lead arrives at 9:47 PM. The owner is asleep. The agent isn't.</h2>
+      <p>This is my Speed-to-lead agent, simulated with a sample heating company and a sample customer. Press the button and follow the lead from form to booked job.</p>
+    </div>
+    <div class="sim">
+      <div class="phone">
+        <div class="phead"><b>Bramblewood Heating &amp; Air</b><span>Agent texting from the business number</span></div>
+        <div class="thread" id="thread" aria-live="polite"></div>
+      </div>
+      <div class="ops">
+        <div class="clock"><span>Time since the form was sent</span><b id="simClock">0:00</b></div>
+        <ol class="steps" id="simSteps"></ol>
+        <div class="score">
+          <div class="srow"><span>Lead score</span><b id="scoreNum">0 / 100</b></div>
+          <div class="meter"><i id="scoreBar"></i></div>
+          <ul class="checks" id="checks"></ul>
         </div>
-
-		<div class="row">
-			<h1 class="big-4">Experience</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-			<div class="col-md-6">
-				<div class="resume-wrap ftco-animate">
-					<span class="date">May 2023 - Present</span>
-					<h2>Operations & Data Analyst</h2>
-					<span class="position">MH London</span>
-					<p class="mt-4">MH London is a global home decor brand with a strong digital footprint across marketplaces.
-						<ul>
-							<li>Led data-driven performance tracking for Anji Mountain's marketplace business (Wayfair, Lowe’s, The Home Depot), uncovering insights that directly improved sales and ad ROIs.</li>
-							<li>Developed automated <strong>Power BI dashboards</strong> for weekly leadership reviews — blending sales, operations, and marketing data into compelling visual stories.</li>
-							<li>Used <strong>SQL</strong> to extract and clean large datasets from multiple sources, optimizing reporting efficiency and eliminating manual effort.</li>
-							<li>Leveraged <strong>Python</strong> scripts for web scraping competitor data and auto-updating product intelligence sheets.</li>
-							<li>Translated raw data into actionable insights with crisp storytelling — directly presenting findings to the CEO and client partners.</li>
-							<li>Mentored a team of interns on analytics, dashboarding, and business strategy as part of MH Services' new operational analytics unit.</li>
-						</ul>
-					</p>
-				</div>
-			</div>
-		
-			<div class="col-md-6">
-				<div class="resume-wrap ftco-animate">
-					<span class="date">May 2018 - May 2023</span>
-					<h2>Asst. Manager – Data & Operations</h2>
-					<span class="position">Powmex Steel (Graphite India Limited)</span>
-					<p class="mt-4">Powmex is one of India’s premier manufacturers of high-speed and tool steels.
-						<ul>
-							<li>Built and automated interactive <strong>Power BI dashboards</strong> and production trackers, enabling real-time visibility into daily operations and executive reporting.</li>
-							<li>Streamlined manual reporting processes by integrating <strong>Excel and Power BI</strong>, reducing human error and saving 10+ hours weekly across teams.</li>
-							<li>Wrote and optimized complex <strong>SQL queries</strong> to extract production, inventory, and quality data from <strong>SAP</strong>, transforming it into usable formats for analysis.</li>
-							<li>Created scalable data pipelines to support continuous monitoring of KPIs like throughput, stock movement, downtime, and dispatch performance.</li>
-							<li>Developed a <strong>Python script</strong> for web scraping real-time market data on raw material pricing, integrated with Excel to support dynamic procurement reports and dashboards.</li>
-							<li>Regularly presented analytical insights and reports to department heads, effectively translating raw data into clear business strategies. <br></li>
-						</ul>
-					</p>
-				</div>
-			</div>
-		</div>		
-
-		<br>
-		<br>
-
-		<div class="row">
-			<h1 class="big-4">Education</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-		
-		<div class="row">
-			<div class="col-md-6">
-				<div class="resume-wrap ftco-animate">
-					<span class="date">2012-2016</span>
-					<h2>B.Tech in Computer Science</h2>
-					<span class="position">Krupajal Engineering College, Bhubaneswar</span>
-					<p class="mt-4">Graduated with a strong foundation in software development, algorithms, and data analysis. Focused on developing technical problem-solving skills and computational theory.</p>
-				</div>
-			</div>
-		
-			<div class="col-md-6">
-				<div class="resume-wrap ftco-animate">
-					<span class="date">2010-2012</span>
-					<h2>Higher Secondary (12th)</h2>
-					<span class="position">DAV College, Titilagarh</span>
-					<p class="mt-4">Stream: Science. Gained in-depth knowledge in Mathematics, Physics, and Chemistry, with a strong emphasis on critical thinking and scientific problem-solving skills.</p>
-				</div>
-			</div>
-		</div>
-		
-    		<div class="row justify-content-center mt-5">
-    			<div class="col-md-6 text-center ftco-animate">
-    				<p><a href="#" class="btn btn-primary py-4 px-5">Download CV</a></p>
-    			</div>
-    		</div>
-    	</div>
-    </section>
-
-   
-
-    <section class="ftco-section" id="project-section">
-      <div class="container">
-        <div class="row justify-content-center mb-5 pb-5">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Projects</h1>
-            <h2 class="mb-4">Projects</h2>
-            <p>Below are the sample Data Analytics projects on SQL, Python, Power BI & ML.</p>
-          </div>
+        <div class="booked" id="booked" hidden>
+          <b>Booked: tomorrow, 9:00 AM</b>
+          <span>Furnace repair · Jordan Lee · ZIP 43215. Summary sent to the owner.</span>
         </div>
-        <div class="row d-flex">
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/prtmjal/Olist-SQL-Analysis" class="block-20 zoom-effect" style="background-image: url('images/Proj_1.png');">
-              </a>
-              <div class="text mt-3 float-right d-block">
+        <button class="btn coral wide" id="simBtn" type="button">Send a test lead</button>
+      </div>
+    </div>
+    <p class="note">Sample business, customer and number. Simulated time runs faster than real time.</p>
+  </div>
+</section>
 
-                <h3 class="heading"><a href="https://github.com/prtmjal/Olist-SQL-Analysis">Olist-SQL-Analysis</a></h3>
-                <p>Analyzed Olist E-commerce data using SQL to uncover revenue trends, customer behavior, and seller performance for business insights.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry justify-content-end">
-              <a href="https://github.com/prtmjal/netflix_sql_project" class="block-20 zoom-effect" style="background-image: url('images/proj_2.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
+<!-- SERVICES -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <h2>Three agents, priced like a hire you never have to manage.</h2>
+      <p>A one-time setup builds the agent around your tools and your words. The monthly fee covers running it, watching it and tuning it as your business changes.</p>
+    </div>
+    <div class="cards" id="svc"></div>
+    <p class="note">Need something else, like reporting, data cleanup or an internal assistant? <a href="#contact">Tell me the job</a> and I'll scope it.</p>
+  </div>
+</section>
 
-                <h3 class="heading"><a href="https://github.com/prtmjal/netflix_sql_project">Netflix SQL Project</a></h3>
-                <p>Explored Netflix content data using SQL to analyze genre distribution, release trends, and platform insights.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry">
-              <a href="https://github.com/prtmjal/Covid_19_India_Analysis" class="block-20 zoom-effect" style="background-image: url('images/proj_3.jpg');">
-              </a>
-              <div class="text mt-3 float-right d-block">
+<!-- HOW -->
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a project runs, from first call to an agent at work.</h2>
+    </div>
+    <ol class="road" id="road"></ol>
+  </div>
+</section>
 
-                <h3 class="heading"><a href="https://github.com/prtmjal/Covid_19_India_Analysis">Covid 19 India Analysis</a></h3>
-                <p>Performed data analysis on COVID-19 India dataset to visualize case trends, state-wise impact, and recovery insights.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-	<br>
-		<!-- added justify-content-center to center align the last two projects -->
-		<!-- <div class="row d-flex justify-content-center">  
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/rishabhnmishra/sales_forecasting/tree/main" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://github.com/rishabhnmishra/sales_forecasting/tree/main">Sales Forecast- Time Series Forecasting</a></h3>
-				  <p>Used multiple machine learning models to forecast sales (retail store) and performed time series analysis.</p>
-				</div>
-			  </div>
-			</div>
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/rishabhnmishra/customer_segmentation/blob/main/Customer_Segmentation-final.ipynb" class="block-20 zoom-effect" style="background-image: url('images/proj_5.jpg');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-  
-				  <h3 class="heading"><a href="https://github.com/rishabhnmishra/customer_segmentation/blob/main/Customer_Segmentation-final.ipynb">Customer Segmentation using clustering model</a></h3>
-				  <p>Developed a ML model to give various recommendations of financial products &amp; services on target customer groups.</p>
-				</div>
-			  </div>
-			</div>
-		 </div>
-	  </div> -->
-    </section>
+<!-- WORK -->
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Things I've built and shipped.</h2>
+      <p>The same stack I use for client agents runs my own product in production.</p>
+    </div>
+    <article class="feature">
+      <div class="ftext">
+        <h3>SpendGuard</h3>
+        <p>A live AI personal-finance app. Its built-in assistant, Finn, answers questions about your own spending, and people can start with a CSV import instead of linking a bank. I designed, built and run it end to end, from the database to payments.</p>
+        <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Claude API</li><li>Vercel</li></ul>
+        <a class="btn ghost dark" href="https://getspendguard.app" rel="noopener">Visit getspendguard.app</a>
+      </div>
+      <div class="fmock" aria-hidden="true">
+        <div class="mrow"><span>Groceries this month</span><b>$412</b></div>
+        <div class="mbars"><i style="--w:72%"></i><i style="--w:48%"></i><i style="--w:31%"></i><i style="--w:18%"></i></div>
+        <div class="mchat"><p class="u">How much did I spend eating out in November?</p><p class="a">Finn: $236 across 14 orders, about a fifth more than October.</p></div>
+        <small>Illustration, not real user data</small>
+      </div>
+    </article>
+    <div class="cards three" id="projects"></div>
+    <p class="more">More on <a href="https://github.com/prtmjal" rel="noopener">GitHub</a>.</p>
+  </div>
+</section>
 
-	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
-      <div class="container">
-		<div class="row d-md-flex align-items-center">
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="20">0</strong>
-                <span>Achievements</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="30">0</strong>
-                <span>Projects</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="1000">0</strong>
-                <span>Mentored Students</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="500">0</strong>
-                <span>Cups of coffee</span>
-              </div>
-            </div>
-          </div>
+<!-- STACK -->
+<section class="band alt" id="stack">
+  <div class="wrap two">
+    <div>
+      <h2>A data scientist's core, an agent builder's toolkit.</h2>
+      <p>Agents fail quietly when nobody measures them. My years in analytics mean every agent I ship comes with numbers: leads answered, jobs booked, money collected.</p>
+    </div>
+    <div class="skills">
+      <h3>Data core</h3>
+      <ul class="bars" id="bars"></ul>
+      <h3>Agent stack</h3>
+      <ul class="tags big" id="tools"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="band" id="experience">
+  <div class="wrap two">
+    <div class="me">
+      <img src="assets/pritam.webp" width="360" height="360" alt="Portrait of Pritam Jal">
+      <dl>
+        <dt>Based in</dt><dd>Kolkata, India, working with US clients</dd>
+        <dt>Education</dt><dd>B.Tech in Computer Science</dd>
+        <dt>Languages</dt><dd>English, Hindi, Odia</dd>
+        <dt>Off the clock</dt><dd>Travel, travel photography, teaching</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Eight years of making data earn its keep.</h2>
+      <ol class="time" id="time"></ol>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="band cobalt" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>What job would you hand to an agent tomorrow?</h2>
+      <p>Tell me the task that eats your week. I'll reply with how an agent would handle it, what it would cost and how we'd measure it.</p>
+      <ul class="links">
+        <li><a href="mailto:pritamjal01@gmail.com">pritamjal01@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/pritam-jal-00a204126/" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/prtmjal" rel="noopener">GitHub</a></li>
+        <li><a href="tel:+917978784659">+91 79787 84659</a></li>
+      </ul>
+    </div>
+    <form class="brief" id="brief" novalidate>
+      <label for="fName">Your name</label>
+      <input id="fName" name="name" type="text" required autocomplete="name">
+      <label for="fBiz">Business and website</label>
+      <input id="fBiz" name="biz" type="text" autocomplete="organization">
+      <label for="fJob">The job you want off your plate</label>
+      <textarea id="fJob" name="job" rows="4" required placeholder="We get 40 leads a week from Google ads and reply the next morning…"></textarea>
+      <button class="btn coral wide" type="submit">Write my email</button>
+      <p class="err" id="briefErr" role="alert"></p>
+      <div class="out" id="briefOut" hidden>
+        <p>Your email to Pritam is ready:</p>
+        <pre id="briefText"></pre>
+        <div class="row">
+          <a class="btn small" id="mailLink" href="mailto:pritamjal01@gmail.com">Open in email</a>
+          <button class="btn small ghost" id="copyBtn" type="button">Copy text</button>
         </div>
       </div>
-	
-	  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
-			<!-- <div class="container"> -->
-				<div class="row justify-content-center">
-					<div class="col-md-7 ftco-animate text-center">
-						<h2>More projects on<span> Github  </span> </h2>
-						<div class="heading"> <h4> I love to solve business problems &amp; uncover hidden data stories </h4>
-						<br>
-						<p><a href="https://github.com/prtmjal" class="btn btn-primary py-3 px-5">GitHub</a></p>
-						</div>
-					</div>
-				</div>
-			<!-- </div> -->
-		</div>
-	</section>
+    </form>
+  </div>
+</section>
 
+</main>
 
+<footer class="foot">
+  <div class="wrap navin">
+    <span>© <span id="yr">2026</span> Pritam Jal. Designed and hand-built, no template.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
 
-    <section class="ftco-section contact-section ftco-no-pb" id="contact-section">
-      <div class="container">
-      	<div class="row justify-content-center mb-5 pb-3">
-          <div class="col-md-7 heading-section text-center ftco-animate">
-            <h1 class="big big-2">Contact</h1>
-            <h2 class="mb-4">Contact Me</h2>
-            <p>Below are the details to reach out to me!</p>
-          </div>
-        </div>
-
-        <div class="row d-flex contact-info mb-5">
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-map-signs"></span>
-          		</div>
-          		<h3 class="mb-4">Address</h3>
-	            <p>Noida, India</p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-phone2"></span>
-          		</div>
-          		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel://+917978784659">+ 91 7978784659</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-paper-plane"></span>
-          		</div>
-          		<h3 class="mb-4">Email Address</h3>
-	            <p><a href="mailto:pritamjal01@gmail.com">pritamjal01@gmail.com</a></p>
-	          </div>
-          </div>
-          <div class="col-md-6 col-lg-3 d-flex ftco-animate">
-          	<div class="align-self-stretch box p-4 text-center">
-          		<div class="icon d-flex align-items-center justify-content-center">
-          			<span class="icon-globe"></span>
-          		</div>
-          		<h3 class="mb-4">Download Resume</h3>
-	            <p><a href="https://drive.google.com/uc?id=1G0FVGqOlyez-1Ty5f7_TwZkpFKfWHTI7&export=download
-					">resumelink</a></p>
-	          </div>
-          </div>
-
-		  <div class="container">
-			<br>
-			<br>
-			<div class="row justify-content-center">
-				<div class="col-md-7 ftco-animate text-center">
-					<h2>Have a<span> Question?  </span> <a href="https://forms.gle/Y89ZAeAZ3Zoadb1G6" class="btn btn-primary py-3 px-5">Click Here</a> </h2>
-				</div>
-			</div>
-				<!-- <br>
-					<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
-					  <li class="ftco-animate normal-txt">Find me on  </li>
-					  <li class="ftco-animate"><a href="https://www.youtube.com/@RishabhMishraOfficial"><span class="icon-youtube"></span></a></li>
-					  <li class="ftco-animate"><a href="https://www.linkedin.com/in/rishabhnmishra/"><span class="icon-linkedin"></span></a></li>  
-					  <li class="ftco-animate"><a href="https://twitter.com/rishabhnmishra"><span class="icon-twitter"></span></a></li>
-					  <li class="ftco-animate"><a href="https://twitter.com/rishabhnmishra"><span class="icon-facebook"></span></a></li>
-				      <li class="ftco-animate"><a href="https://www.instagram.com/rishabhnmishra/"><span class="icon-instagram"></span></a></li>
-					</ul>
-				<br> -->
-		   </div>
-   </div>
- </section>
-
-
- 
-	
-    <footer class="ftco-footer ftco-section">
-		<div class="container">
-		  <div class="row">
-			<div class="col-md-12 text-center">
-  
-			  <p><!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
-	Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart color-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-	<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></p>
-			</div>
-		  </div>
-		</div>
-	  </footer>
-
-
-  <!-- loader -->
-  <div id="ftco-loader" class="show fullscreen"><svg class="circular" width="48px" height="48px"><circle class="path-bg" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke="#eeeeee"/><circle class="path" cx="24" cy="24" r="22" fill="none" stroke-width="4" stroke-miterlimit="10" stroke="#F96D00"/></svg></div>
-
-
-  <script src="js/jquery.min.js"></script>
-  <script src="js/jquery-migrate-3.0.1.min.js"></script>
-  <script src="js/popper.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script src="js/jquery.easing.1.3.js"></script>
-  <script src="js/jquery.waypoints.min.js"></script>
-  <script src="js/jquery.stellar.min.js"></script>
-  <script src="js/owl.carousel.min.js"></script>
-  <script src="js/jquery.magnific-popup.min.js"></script>
-  <script src="js/aos.js"></script>
-  <script src="js/jquery.animateNumber.min.js"></script>
-  <script src="js/scrollax.min.js"></script>
-  
-  <script src="js/main.js"></script>
-    
-  </body>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
 </html>
